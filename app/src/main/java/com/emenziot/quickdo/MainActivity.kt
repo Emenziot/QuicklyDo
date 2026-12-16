@@ -21,13 +21,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             QuickDoTheme {
-                var user by remember { mutableStateOf(FirebaseAuth.getInstance().currentUser) }
-                val currentUser = user
-                if (currentUser == null) {
-                    SignInScreen(onSignedIn = { user = FirebaseAuth.getInstance().currentUser })
-                } else {
-                    Text("Signed in as ${currentUser.displayName}")
-                }
+                AppRoot()
             }
         }
     }
